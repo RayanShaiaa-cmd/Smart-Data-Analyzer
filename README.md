@@ -84,8 +84,10 @@ weather-analytics/
 ## ⚙️ Installation
 
 ```bash
-git clone https://github.com/your-username/weather-analytics.git
-cd weather-analytics
+git clone https://github.com/RayanShaiaa-cmd/Smart-Data-Analyzer.git
+cd Smart-Data-Analyzer
+code . (To open it in vs code)
+open terminal
 pip install -r requirements.txt
 ```
 
