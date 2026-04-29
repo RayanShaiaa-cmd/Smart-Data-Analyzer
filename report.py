@@ -25,13 +25,13 @@ def generate_report(df):
     print(f"Humidity : {data['humidity']}")
     print(f"Wind Speed : {data['wind speed']}")
     print(f"Pressure : {float(data['pressure'])}")
-    print(f"Weather : {data['describtion']}")
+    print(f"Weather : {data['description']}")
 
     values = [data[f] for f in features]
 
     # For Normalization
     values[5] = values[5] / 10
-    values[6] = values[5] / 10
+    values[6] = values[6] / 10
 
     # Visualization
     plt.figure(figsize=(10, 7))

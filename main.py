@@ -1,12 +1,10 @@
-import dotenv as env
 import os
 from datetime import datetime, timedelta
-from DateValidator import get_valid_date
-import requests as req
-import pandas as pd
-import generate_report_insight as gri
-import matplotlib.pyplot as plt
 
+import dotenv as env
+import report
+import pandas as pd
+import requests as req
 
 # for download the privates variables
 env.load_dotenv()
@@ -20,7 +18,12 @@ if not os.path.exists("data"):
     os.mkdir("data")
     print('Create Folder "data" for storing weather`s data')
 
-data = pd.read_csv(f"data/{city}.csv")
+if not os.path.exists(f"data/{city}.csv"):
+    with open(f"data/{city}.csv", "w") as f:
+        f.write(
+            ",city,temp,temp min,temp max,wind speed,humidity,description,sea level,pressure,date\n"
+        )
+        print(f"Create {city}.csv file for storing weather`s data of {city}")
 
 
 # UI Layer
@@ -39,6 +42,7 @@ while True:
     choice = input("Enter : ").strip()
 
     if choice == "1":
+        data = pd.read_csv(f"data/{city}.csv")
         current_date = datetime.strftime(datetime.now(), "%Y-%m-%d")
 
         result = data[data["date"] == current_date]
@@ -46,9 +50,10 @@ while True:
         if result.empty:
             print("Please, save the data first.")
         else:
-            gri.generate_report(result)
+            report.generate_report(result)
 
     elif choice == "2":
+        data = pd.read_csv(f"data/{city}.csv")
         user_date = input("Enter date by format (yyyy-mm-dd) : ")
 
         result = data[data["date"] == user_date]
@@ -56,10 +61,11 @@ while True:
         if result.empty:
             print(f"Please, we don`t find the data of {user_date}")
         else:
-            gri.generate_report(result)
+            report.generate_report(result)
 
     elif choice == "3":
-        gri.generate_report_previous_data(data)
+        data = pd.read_csv(f"data/{city}.csv")
+        report.generate_report_previous_data(data)
 
     elif choice == "4":
         # APIs Codes
@@ -92,7 +98,7 @@ while True:
 
         df["time"] = pd.to_datetime(df["time"])
 
-        gri.generate_future_report(df)
+        report.generate_future_report(df)
 
     elif choice == "5":
         # To make APIs connection
@@ -115,7 +121,7 @@ while True:
             "temp max": data.get("main", "unknown").get("temp_max"),
             "wind speed": data.get("wind", "unknown").get("speed"),
             "humidity": data.get("main", "unknown").get("humidity"),
-            "describtion": data.get("weather", "unknown")[0].get("description"),
+            "description": data.get("weather", "unknown")[0].get("description"),
             "sea level": data.get("main", "unknown").get("sea_level"),
             "pressure": data.get("main", "unknown").get("pressure"),
             "date": datetime.strftime(datetime.now(), "%Y-%m-%d"),
