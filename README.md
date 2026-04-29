@@ -75,7 +75,8 @@ weather-analytics/
 │── .env.example
 │
 ├── data/
-├── assets/
+├── screenshots/ here save your screenshots
+
 ```
 
 ---
