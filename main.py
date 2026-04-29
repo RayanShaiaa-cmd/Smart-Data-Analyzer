@@ -10,7 +10,7 @@ import requests as req
 env.load_dotenv()
 
 API_key = os.environ.get("API_KEY", "No API_KEY")
-city = input("Enter the city to know its status : ")
+city = input("Enter the city to know its status : ").capitalize()
 
 
 # Handling Files
